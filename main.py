@@ -26,11 +26,14 @@ LINE = CANDIDATES[0]
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 140, len(LINE)
-    assert "\n" not in LINE
+    # Gate: UTF-8 text of 1-140 characters, not only white space, one line.
+    # No trailing newline: fewer bytes wins an exact-rate tie.
+    for candidate in CANDIDATES:
+        assert 1 <= len(candidate) <= 140, (len(candidate), candidate)
+        assert "\n" not in candidate and candidate.strip()
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
